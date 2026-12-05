@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ML Model Test</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: #f4f6f8;
+        color: #1f2933;
+        display: flex;
+        justify-content: center;
+        padding: 2rem 1rem;
+      }
+      .card {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+        width: 100%;
+        max-width: 420px;
+      }
+      h1 {
+        font-size: 1.25rem;
+        margin: 0 0 1rem;
+      }
+      .field {
+        margin-bottom: 0.75rem;
+      }
+      label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #cbd2d9;
+        border-radius: 4px;
+        font-size: 0.95rem;
+        background: #fff;
+      }
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #2680c2;
+      }
+      button {
+        width: 100%;
+        margin-top: 0.5rem;
+        padding: 0.65rem;
+        background: #2680c2;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      button:disabled {
+        background: #9aa5b1;
+        cursor: not-allowed;
+      }
+      .result {
+        margin-top: 1rem;
+        font-size: 1rem;
+        min-height: 1.5rem;
+      }
+      .result.error {
+        color: #c0392b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>ML Model Test</h1>
+      <form id="form">
+        <div class="field">
+          <label for="time">Time</label>
+          <select id="time" required>
+            <option value="0">12 AM</option>
+            <option value="1">1 AM</option>
+            <option value="2">2 AM</option>
+            <option value="3">3 AM</option>
+            <option value="4">4 AM</option>
+            <option value="5">5 AM</option>
+            <option value="6">6 AM</option>
+            <option value="7">7 AM</option>
+            <option value="8">8 AM</option>
+            <option value="9">9 AM</option>
+            <option value="10">10 AM</option>
+            <option value="11">11 AM</option>
+            <option value="12">12 PM</option>
+            <option value="13">1 PM</option>
+            <option value="14">2 PM</option>
+            <option value="15">3 PM</option>
+            <option value="16">4 PM</option>
+            <option value="17">5 PM</option>
+            <option value="18">6 PM</option>
+            <option value="19">7 PM</option>
+            <option value="20">8 PM</option>
+            <option value="21">9 PM</option>
+            <option value="22">10 PM</option>
+            <option value="23">11 PM</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tempF">Temperature (°C)</label>
+          <input id="tempF" type="number" step="any" required />
+        </div>
+        <div class="field">
+          <label for="dewPoint">Dew Point Temp (°C)</label>
+          <input id="dewPoint" type="number" step="any" required />
+        </div>
+        <div class="field">
+          <label for="relHum">Rel Hum (%)</label>
+          <input id="relHum" type="number" step="any" required />
+        </div>
+        <div class="field">
+          <label for="windSpeed">Wind Speed (km/h)</label>
+          <input id="windSpeed" type="number" step="any" required />
+        </div>
+        <div class="field">
+          <label for="visibility">Visibility (km)</label>
+          <input id="visibility" type="number" step="any" required />
+        </div>
+        <div class="field">
+          <label for="press">Press (kPa)</label>
+          <input id="press" type="number" step="any" required />
+        </div>
+        <div class="field">
+          <label for="weather">Weather</label>
+          <select id="weather" required>
+            <option value="Fog">Fog</option>
+            <option value="Freezing Drizzle, Fog">Freezing Drizzle, Fog</option>
+            <option value="Mostly Cloudy">Mostly Cloudy</option>
+            <option value="Cloudy">Cloudy</option>
+            <option value="Rain">Rain</option>
+            <option value="Rain Showers">Rain Showers</option>
+            <option value="Snow Showers">Snow Showers</option>
+            <option value="Clear">Clear</option>
+            <option value="Mainly Clear">Mainly Clear</option>
+            <option value="Snow">Snow</option>
+            <option value="Freezing Rain, Fog">Freezing Rain, Fog</option>
+            <option value="Freezing Rain">Freezing Rain</option>
+            <option value="Freezing Drizzle">Freezing Drizzle</option>
+            <option value="Rain, Snow">Rain, Snow</option>
+            <option value="Freezing Drizzle, Snow">Freezing Drizzle, Snow</option>
+            <option value="Freezing Rain, Snow Grains">Freezing Rain, Snow Grains</option>
+            <option value="Snow, Blowing Snow">Snow, Blowing Snow</option>
+            <option value="Haze">Haze</option>
+            <option value="Drizzle">Drizzle</option>
+            <option value="Snow, Haze">Snow, Haze</option>
+            <option value="Rain, Fog">Rain, Fog</option>
+            <option value="Snow, Ice Pellets">Snow, Ice Pellets</option>
+            <option value="Drizzle, Fog">Drizzle, Fog</option>
+            <option value="Rain Showers, Snow Showers">Rain Showers, Snow Showers</option>
+          </select>
+        </div>
+        <button id="submit" type="submit">Predict</button>
+      </form>
+      <div id="result" class="result"></div>
+    </div>
+
+    <script>
+      const form = document.getElementById("form");
+      const submitBtn = document.getElementById("submit");
+      const resultEl = document.getElementById("result");
+
+      const toNum = (id) => parseFloat(document.getElementById(id).value);
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        resultEl.textContent = "";
+        resultEl.classList.remove("error");
+
+        // Convert temperature from F to C before sending to the model.
+        const tempC = (toNum("tempF") - 32) * (5 / 9);
+
+        // Time select value is already the 24-hour integer.
+        const time = parseInt(document.getElementById("time").value, 10);
+
+        const payload = {
+          time,
+          temp_c: tempC,
+          dew_point_c: toNum("dewPoint"),
+          rel_hum_pct: toNum("relHum"),
+          wind_speed_kmh: toNum("windSpeed"),
+          visibility_km: toNum("visibility"),
+          press_kpa: toNum("press"),
+          weather: document.getElementById("weather").value,
+        };
+
+        try {
+          const res = await fetch("/api/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) {
+            throw new Error(`Request failed (${res.status})`);
+          }
+          const data = await res.json();
+          resultEl.textContent = `Code: ${data.code}`;
+        } catch (err) {
+          resultEl.textContent = `Error: ${err.message}`;
+          resultEl.classList.add("error");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
