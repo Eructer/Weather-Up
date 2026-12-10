@@ -4,5 +4,5 @@ scikit-learn
 matplotlib
 shap
 jinja2
-fastapi
+fastapi[standard]
 ipykernel
