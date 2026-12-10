@@ -16,6 +16,8 @@ Create virtual environment and install dependencies
 
 Then you're ready to run the notebook
 
+**The model should be trainable using just your CPU, no GPU is required**
+
 ## Demo
 
 The demo is built on `fastapi`
