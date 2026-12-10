@@ -1,5 +1,3 @@
-"""Fast API backend for testing a weather ML model."""
-
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -124,8 +122,6 @@ def predict(features: Features) -> int:
     except ValueError as e:
         pass
 
-    # Placeholder until the model is available.
-    
     return y
 
 
@@ -143,5 +139,4 @@ def predict_endpoint(features: Features) -> dict:
     return {"code": code}
 
 
-# Mount after the routes above so /api/* still works.
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+shap
+jinja2
+fastapi
+ipykernel

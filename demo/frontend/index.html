@@ -211,7 +211,7 @@
             throw new Error(`Request failed (${res.status})`);
           }
           const data = await res.json();
-          resultEl.textContent = `Code: ${data.code}`;
+          resultEl.textContent = `Suggestion : ${data.code}`;
         } catch (err) {
           resultEl.textContent = `Error: ${err.message}`;
           resultEl.classList.add("error");
